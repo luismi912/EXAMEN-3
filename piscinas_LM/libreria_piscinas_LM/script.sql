@@ -1,0 +1,38 @@
+﻿CREATE DATABASE db_piscinas;
+GO
+
+USE db_piscinas;
+GO
+
+CREATE TABLE Piscinas (
+	Id INT PRIMARY KEY IDENTITY(1,1), 
+	Nombre VARCHAR(80) NOT NULL,
+	Cupo INT NOT NULL,
+	MetrosCuadrados DECIMAL(9,3) NOT NULL,
+	FechaInauguracion SMALLDATETIME NOT NULL
+);
+GO
+
+CREATE TABLE Personas (
+	Id INT PRIMARY KEY IDENTITY(1,1), 
+	Nombre VARCHAR(80) NOT NULL,
+	Cedula VARCHAR(20) NOT NULL,
+	Edad INT NOT NULL,
+	DiaIngreso INT NOT NULL,
+	MesIngreso INT NOT NULL,
+	Piscina INT NOT NULL,
+	PrecioPagar DECIMAL(10,2) NOT NULL
+
+	FOREIGN KEY(Piscina) REFERENCES Piscinas(Id)
+);
+GO
+
+CREATE TABLE Auditorias(
+	Id INT PRIMARY KEY IDENTITY(1,1), 
+	Tipo VARCHAR(80) NOT NULL,
+	Descripcion VARCHAR(80) NOT NULL,
+	IdEntidad INT NOT NULL,
+	Tabla VARCHAR(80) NOT NULL,
+	FechaRegistro SMALLDATETIME NOT NULL,
+);
+GO

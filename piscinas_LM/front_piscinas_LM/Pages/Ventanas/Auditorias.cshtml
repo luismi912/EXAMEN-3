@@ -1,0 +1,73 @@
+﻿@page
+@using presentacion_aspnetcore.Pages
+@model AuditoriasModel
+@{
+    ViewData["Title"] = "Auditorias";
+}
+<center>
+    <div>
+        <form method="POST"  @*Indica como se enviaran los datos*@
+            enctype="multipart/form-data">
+            @Html.AntiForgeryToken()     @*Esto es un token para darle privacidad a la pagina*@
+
+            <div align="left">
+                <h3>Auditorias</h3>
+            </div>
+
+            <div>
+                <input type="submit"
+                    value="Refrescar"
+                    class="btn btn-secondary"
+                    asp-page-handler="BtRefrescar"/>                      
+            </div>
+
+             @if (ViewData.ContainsKey("Mensaje"))
+            {
+                @await Html.PartialAsync("../Emergentes/Mensajes.cshtml");
+            }
+
+            @if (Model.Lista != null)
+            {
+                <table class="tb_data table table-striped table-bordered table-hover"> 
+                    <tr>
+                        <td>
+                            Tipo
+                        </td>
+                        <td>
+                            Contexto
+                        </td>
+                        <td>
+                            IdEntidad
+                        </td>
+                        <td>
+                            Tabla
+                        </td>
+                        <td>
+                            FechaRegistro
+                        </td>
+                    </tr>
+                    @foreach (var lista in Model.Lista)
+                    {
+                        <tr>
+                            <td>
+                                @lista.Tipo
+                            </td>
+                            <td>
+                                @lista.Descripcion
+                            </td>
+                            <td>
+                                @lista.IdEntidad
+                            </td>
+                            <td>
+                                @lista.Tabla
+                            </td>
+                            <td>
+                                @lista.FechaRegistro
+                            </td>
+                        </tr>                     
+                    }
+                </table>
+            }
+        </form>
+    </div>
+</center>

@@ -1,0 +1,162 @@
+﻿@page
+@using presentacion_aspnetcore.Pages
+@model PiscinasModel
+@{
+    ViewData["Title"] = "Piscinas";
+}
+<center>
+    <div>
+        <form method="POST"  @*Indica como se enviaran los datos*@
+            enctype="multipart/form-data">
+            @Html.AntiForgeryToken()     @*Esto es un token para darle privacidad a la pagina*@
+
+            <div align="left">
+                <h3>Piscinas</h3>
+            </div>
+
+            <div>
+                <input type="submit"
+                    value="Refrescar"
+                    class="btn btn-secondary"
+                    asp-page-handler="BtRefrescar"/>
+                <input type="submit"
+                       value="Nuevo"
+                       class="btn btn-secondary"
+                       asp-page-handler="BtNuevo" 
+                       disabled="@(Model.Piscina != null)" />
+                <input type="submit"
+                       value="Guardar"
+                       class="btn btn-secondary"
+                       asp-page-handler="BtGuardar"
+                       disabled="@(Model.Piscina == null)" />
+            </div>
+
+            @if (Model.Piscina != null)
+            {
+                <input type="hidden" 
+                       asp-for="@Model.Piscina!.Id" />     @*Sirve para guardar datos sin que el usuario lo vea*@
+
+                <div>
+                    <div class="form-group">
+                        <label>
+                            Nombre
+                        </label>
+                        <div class="col-6">
+                            <input id="inNombre"
+                                   asp-for="@Model.Piscina!.Nombre" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            Cupo
+                        </label>
+                        <div class="col-6">
+                            <input id="inCupo"
+                                   asp-for="@Model.Piscina!.Cupo" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            MetrosCuadrados
+                        </label>
+                        <div class="col-6">
+                            <input id="inMetrosCuadrados"
+                                   asp-for="@Model.Piscina!.MetrosCuadrados" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            FechaInauguracion
+                        </label>
+                        <div class="col-6">
+                            <input id="inFechaInauguracion"
+                                   asp-for="@Model.Piscina!.FechaInauguracion" />
+                        </div>
+                    </div>
+                </div>
+            }
+
+             @if (ViewData.ContainsKey("Mensaje"))
+            {
+                @await Html.PartialAsync("../Emergentes/Mensajes.cshtml");
+            }
+
+            @if (Model.Piscina != null && Model.Borrando)
+            {
+                <div class='popup'>
+                    <div class='pp_ms_inner'>
+                        <div style='width:95%'>
+                            <h2 align="left">
+                                Mensaje
+                            </h2>
+
+                            <h6 align="left">
+                                Desea borrar el Balons?
+                            </h6>
+                            <h6 align="left">
+                                @Model.Piscina!.Nombre
+                            </h6>
+                            <input type="submit"
+                                   value="Cerrar"
+                                   asp-page-handler="BtCerrar"
+                                   class="btn btn-secondary" />
+                            <input type="submit"
+                                   value="Borrar"
+                                   asp-page-handler="BtBorrar"
+                                   class="btn btn-secondary" />
+                        </div>
+                    </div>
+                </div>
+            }            
+
+            @if (Model.ListaPiscinas != null && Model.ListaPiscinas.Count() > 0)
+            {
+                <table class="tb_data table table-striped table-bordered table-hover"> 
+                    <tr>
+                        <th>
+                            Nombre
+                        </th>
+                        <th>
+                            Cupo
+                        </th>
+                        <th>
+                            MetrosCuadrados
+                        </th>
+                        <th>
+                            FechaInauguracion
+                        </th>
+                    </tr>
+                    @foreach (var lista in Model.ListaPiscinas!)
+                    {
+                        <tr>
+                            <th>
+                                @lista.Nombre
+                            </th>
+                            <th>
+                                @lista.Cupo
+                            </th>
+                            <th>
+                                @lista.MetrosCuadrados
+                            </th>
+                            <th>
+                                @lista.FechaInauguracion.ToString("dd/MM/yyyy")
+                            </th>
+                            <th>
+                                <input type="submit"
+                                    value="Eliminar"
+                                    class="btn btn-secondary"
+                                    asp-page-handler="BtEliminar"
+                                    asp-route-data="@lista.Id"/>
+                                <input type="submit"
+                                       value="Modificar"
+                                       class="btn btn-secondary"
+                                       asp-page-handler="BtModificar"
+                                       asp-route-data="@lista.Id"/>
+                            </th>
+                        </tr>
+                    }
+                </table>
+            }
+        </form>
+    </div>
+</center>

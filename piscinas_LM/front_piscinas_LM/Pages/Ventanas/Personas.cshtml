@@ -1,0 +1,218 @@
+﻿@page
+@using presentacion_aspnetcore.Pages
+@model PersonaModel
+@{
+    ViewData["Title"] = "Personas";
+}
+<center>
+    <div>
+        <form method="POST"  @*Indica como se enviaran los datos*@
+            enctype="multipart/form-data">
+            @Html.AntiForgeryToken()     @*Esto es un token para darle privacidad a la pagina*@
+
+            <div align="left">
+                <h3>personas</h3>
+            </div>
+
+            <div>
+                <input type="submit"
+                    value="Refrescar"
+                    class="btn btn-secondary"         @*Crear botones para la utilizacion de paginas""*@
+                    asp-page-handler="BtRefrescar" />
+                <input type="submit"
+                    value="Nuevo"
+                    class="btn btn-secondary"
+                    asp-page-handler="BtNuevo"
+                    disabled="@(Model.persona != null)"/>     @*Hace que el boton quede deshabilitado segun la condicion*@
+                <input type="submit"
+                    value="Guardar"
+                    class="btn btn-secondary"
+                    asp-page-handler="BtGuardar"
+                    disabled="@(Model.persona == null)"/>
+            </div>
+
+            @if (Model.persona != null)
+            {
+                <input type="hidden" 
+                    asp-for="@Model.persona!.Id"/>     @*Sirve para guardar datos sin que el usuario lo vea*@
+
+                <div>
+                    <div class="form-group">
+                        <label>
+                            Nombre
+                        </label>
+                        <div class="col-6">
+                            <input id="inNombre"
+                                   class="cts_forms form-control"
+                                   asp-for="@Model.persona!.Nombre" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            Cedula
+                        </label>
+                        <div class="col-6">
+                            <input id="inCedula"
+                                   class="cts_forms form-control"
+                                   asp-for="@Model.persona!.Cedula" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            Edad
+                        </label>
+                        <div class="col-6">
+                            <input id="inEdad"
+                                   asp-for="@Model.persona!.Edad" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            DiaIngreso
+                        </label>
+                        <div class="col-6">
+                            <input id="inDiaIngreso"
+                                   class="cts_forms form-control"
+                                   asp-for="@Model.persona!.DiaIngreso" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            MesIngreso
+                        </label>
+                        <div class="col-6">
+                            <input id="inMesIngreso"
+                                   asp-for="@Model.persona!.MesIngreso" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            PrecioPagar
+                        </label>
+                        <div class="col-6">
+                            <input id="inPrecioPagar"
+                                   asp-for="@Model.persona!.PrecioPagar" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            Piscina
+                        </label>
+                        <div class="col-6">
+                            @if (Model.ListaPiscina != null)
+                            {   <select class="form-control"  @*Crea un dropdown, lista despliegable para abajo*@
+                                        asp-for="@Model.persona!.Piscina" @*Lo guarda en Tipopersona*@
+                                        asp-items="@(new SelectList(Model.ListaPiscina, "Id", "Nombre"))">
+                                    @*Crea las opciones con parametro( lista de valores, guarda el id, y muestra el nombre)*@
+                                    <option value="">-- Seleccione un tipo --</option> @*Placeholder o boton para desplegar*@
+                                </select>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+            
+            @if (ViewData.ContainsKey("Mensaje"))
+            {
+                @await Html.PartialAsync("../Emergentes/Mensajes.cshtml");
+            }
+
+            @if (Model.persona != null && Model.Borrando)
+            {
+                <div class='popup'>
+                    <div class='pp_ms_inner'>
+                        <div style='width:95%'>
+                            <h2 align="left">
+                                Mensaje
+                            </h2>
+
+                            <h6 align="left">
+                                Desea borrar el personas?
+                            </h6>
+                            <h6 align="left">
+                                @Model.persona!.Nombre
+                            </h6>
+                            <input type="submit"
+                                   value="Cerrar"
+                                   asp-page-handler="BtCerrar"
+                                   class="btn btn-secondary" />
+                            <input type="submit"
+                                   value="Borrar"
+                                   asp-page-handler="BtBorrar"
+                                   class="btn btn-secondary" />
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (Model != null &&
+                 Model.Lista != null &&
+                 Model.Lista.Count > 0)
+            {
+                <table class="tb_data table table-striped table-bordered table-hover">
+                    <tr>
+                        <th>
+                            Nombre
+                        </th>
+                        <th>
+                            Cedula
+                        </th>
+                        <th>
+                            Edad
+                        </th>
+                        <th>
+                            DiaIngreso
+                        </th>
+                        <th class="cl_hidden">
+                            MesIngreso
+                        </th>
+                        <th class="cl_hidden">
+                            PrecioPagar
+                        </th>
+                        <th class="cl_hidden">
+                            Piscina
+                        </th>
+                    </tr>
+                    @foreach (var elemento in Model.Lista)
+                    {
+                        <tr>
+                            <td>
+                                @elemento.Nombre
+                            </td>
+                            <td>
+                                @elemento.Cedula
+                            </td>
+                            <td>
+                                @elemento.Edad
+                            </td>
+                            <td>
+                                @elemento.DiaIngreso
+                            </td>                           
+                            <td class="cl_hidden">
+                                @elemento.MesIngreso
+                            </td>
+                            <td class="cl_hidden">
+                                @elemento.PrecioPagar
+                            </td>
+                            <td class ="cl_hidden">
+                                @(Model.ListaPiscina?.FirstOrDefault(x => x.Id == elemento.Piscina)?.Nombre ?? "Sin tipo")
+                            </td>
+                            <td>
+                                <input type="submit"
+                                    value="Modicar"
+                                    asp-page-handler="BtModificar"
+                                    class="btn btn-secondary"
+                                    asp-route-data="@elemento.Id" />
+                                <input type="submit"
+                                    value="Borrar"
+                                    asp-page-handler="BtBorrarVal"
+                                    class="btn btn-secondary"
+                                    asp-route-data="@elemento.Id" />
+                            </td>
+                        </tr>
+                    }
+                </table>
+            }
+        </form>
+    </div>
+</center>

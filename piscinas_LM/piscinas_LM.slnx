@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/1. front/">
+    <Project Path="front_piscinas_LM/front_piscinas_LM.csproj" />
+    <Project Path="libreria_presentaciones_piscinas_LM/libreria_presentaciones_piscinas_LM.csproj" />
+  </Folder>
+  <Folder Name="/2. back/">
+    <Project Path="libreria_piscinas_LM/libreria_piscinas_LM.csproj" />
+    <Project Path="servicios_piscinas_LM/servicios_piscinas_LM.csproj" />
+  </Folder>
+</Solution>
